@@ -204,8 +204,8 @@ const App: React.FC = () => {
       </div>
       
       {/* Main Content */}
-      <div className="flex items-center justify-center p-4 min-h-[calc(100vh-120px)]">
-        <div className="w-full max-w-4xl mx-auto">
+      <div className="flex justify-center p-4 min-h-[calc(100vh-120px)]">
+        <div className="w-full max-w-7xl mx-auto flex flex-col">
           {renderContent()}
         </div>
       </div>

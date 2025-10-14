@@ -1,8 +1,8 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import html2canvas from 'html2canvas';
 import type { IdeologyResult } from '../types';
-import { PoliticalCompassChart } from './PoliticalCompassChart';
 import { LoadingScreen } from './LoadingScreen';
+import { PoliticalCompassChart } from './PoliticalCompassChart';
 
 interface ResultsScreenProps {
   results: IdeologyResult;
@@ -29,8 +29,8 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ results, onRetake 
 
     try {
       const canvas = await html2canvas(resultsRef.current, {
-          backgroundColor: '#111827', // Match bg-gray-900
-          scale: 2, // Higher resolution
+          backgroundColor: '#111827',
+          scale: 2,
           useCORS: true,
       });
 
@@ -42,7 +42,6 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ results, onRetake 
         
         const file = new File([blob], 'political_ideology_results.png', { type: 'image/png' });
 
-        // Use Web Share API if available (great for mobile)
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
                 title: 'My Political Ideology Results',
@@ -50,7 +49,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ results, onRetake 
                 files: [file],
             });
             setShareStatus('copied');
-        } else { // Fallback to clipboard
+        } else {
             try {
                 await navigator.clipboard.write([
                     new ClipboardItem({ 'image/png': blob })
@@ -83,80 +82,109 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ results, onRetake 
   };
 
   return (
-    <div className="bg-gray-800/50 backdrop-blur-sm p-3 sm:p-6 lg:p-8 rounded-2xl shadow-2xl w-full border border-gray-700 max-w-7xl mx-auto">
-      <div ref={resultsRef} className="p-2 sm:p-4 bg-gray-900/50 rounded-lg">
-        <AnimatedBlock delay={0}>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center text-white mb-2">Your Results</h1>
-          <p className="text-center text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base">Here's where you stand on the political compass.</p>
-        </AnimatedBlock>
-
-        <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 items-start">
-          <AnimatedBlock delay={100} className="w-full h-64 sm:h-80 lg:h-96 min-h-[280px] sm:min-h-[320px] order-1 lg:order-1 relative">
-            <PoliticalCompassChart economic={economicScore} social={socialScore} history={scoreHistory} />
+    <div className="w-full max-w-6xl mx-auto">
+      <div ref={resultsRef} className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl border border-gray-700 overflow-hidden">
+        
+        {/* Header */}
+        <div className="p-6 border-b border-gray-700">
+          <AnimatedBlock delay={0}>
+            <h1 className="text-3xl font-bold text-center text-white mb-2">Your Results</h1>
+            <p className="text-center text-gray-400">Here's where you stand on the political compass.</p>
           </AnimatedBlock>
-          
-          <div className="text-left space-y-3 sm:space-y-4 lg:space-y-6 order-2 lg:order-2">
-            <AnimatedBlock delay={200}>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-400 mb-2">{ideology.name}</h2>
-              <p className="text-gray-300 leading-relaxed text-sm sm:text-base">{ideology.description}</p>
-              <div className="mt-4 space-y-2 text-gray-200">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                  <span className="font-semibold text-sm sm:text-base">Economic Score (Left/Right):</span>
-                  <span className="font-mono text-lg sm:text-xl text-cyan-400">{economicScore.toFixed(2)}</span>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                  <span className="font-semibold text-sm sm:text-base">Social Score (Libertarian/Authoritarian):</span>
-                  <span className="font-mono text-lg sm:text-xl text-purple-400">{socialScore.toFixed(2)}</span>
-                </div>
-              </div>
-            </AnimatedBlock>
+        </div>
 
-            <AnimatedBlock delay={300} className="pt-4 sm:pt-6 border-t border-gray-700">
-                <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Country Spotlight</h3>
-                <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="w-12 h-8 sm:w-16 sm:h-12 rounded-md overflow-hidden border-2 border-gray-600 flex-shrink-0 bg-gray-700 flex items-center justify-center">
-                    <div 
-                      className="w-full h-full scale-75"
-                      dangerouslySetInnerHTML={{ __html: ideology.country.svgFlag }} 
-                    />
+        {/* Main Content */}
+        <div className="p-6">
+          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            
+            {/* Chart Section */}
+            <div className="space-y-4">
+              <AnimatedBlock delay={100}>
+                <h2 className="text-xl font-bold text-white mb-4">Political Compass</h2>
+                <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-600 h-[400px]">
+                  <PoliticalCompassChart economic={economicScore} social={socialScore} history={scoreHistory} />
+                </div>
+              </AnimatedBlock>
+            </div>
+
+            {/* Results Section */}
+            <div className="space-y-6">
+              
+              {/* Ideology */}
+              <AnimatedBlock delay={200}>
+                <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-600">
+                  <h2 className="text-2xl font-bold text-cyan-400 mb-3">{ideology.name}</h2>
+                  <p className="text-gray-300 mb-4">{ideology.description}</p>
+                  
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-semibold text-gray-200">Economic Score:</span>
+                      <span className="font-mono text-lg text-cyan-400">{economicScore.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="font-semibold text-gray-200">Social Score:</span>
+                      <span className="font-mono text-lg text-purple-400">{socialScore.toFixed(2)}</span>
+                    </div>
                   </div>
-                  <p className="text-lg sm:text-2xl font-semibold text-cyan-400">{ideology.country.name}</p>
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mt-2">{ideology.country.reasoning}</p>
-            </AnimatedBlock>
+              </AnimatedBlock>
 
-            <AnimatedBlock delay={400} className="pt-4 sm:pt-6 border-t border-gray-700">
-              <h3 className="text-lg sm:text-xl font-bold text-white mb-2">US Party Alignment</h3>
-              <p className="text-lg sm:text-2xl font-semibold text-cyan-400 mb-1">{ideology.usPartyAlignment.party}</p>
-              <p className="text-gray-300 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
-                <strong className="text-gray-200">Reasoning: </strong>{ideology.usPartyAlignment.reasoning}
-              </p>
-              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed bg-gray-900/50 p-2 sm:p-3 rounded-lg border border-gray-600">
-                <strong className="text-gray-300">Potential Disagreements: </strong>{ideology.usPartyAlignment.disagreements}
-              </p>
-            </AnimatedBlock>
+              {/* Country Spotlight */}
+              <AnimatedBlock delay={300}>
+                <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-600">
+                  <h3 className="text-lg font-bold text-white mb-3">Country Spotlight</h3>
+                  <div className="mb-3">
+                    <p className="text-xl font-semibold text-cyan-400">{ideology.country.name}</p>
+                  </div>
+                  <p className="text-gray-400 text-sm">{ideology.country.reasoning}</p>
+                </div>
+              </AnimatedBlock>
+
+              {/* US Party Alignment */}
+              <AnimatedBlock delay={400}>
+                <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-600">
+                  <h3 className="text-lg font-bold text-white mb-3">US Party Alignment</h3>
+                  <p className="text-xl font-semibold text-cyan-400 mb-3">{ideology.usPartyAlignment.party}</p>
+                  <div className="space-y-3 text-sm">
+                    <div>
+                      <strong className="text-gray-200">Reasoning: </strong>
+                      <span className="text-gray-300">{ideology.usPartyAlignment.reasoning}</span>
+                    </div>
+                    <div>
+                      <strong className="text-gray-200">Potential Disagreements: </strong>
+                      <span className="text-gray-400">{ideology.usPartyAlignment.disagreements}</span>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedBlock>
+
+            </div>
           </div>
         </div>
-      </div>
-      
-      <div className="text-center mt-6 sm:mt-8 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4">
-        <button
-          onClick={onRetake}
-          className="bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white font-bold py-2.5 sm:py-3 px-6 sm:px-8 rounded-full text-base sm:text-lg transition-all transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-cyan-500/50 w-full sm:w-auto touch-manipulation"
-        >
-          Retake the Test
-        </button>
-        <button
-          onClick={handleShare}
-          disabled={shareStatus !== 'idle'}
-          className={`font-bold py-2.5 sm:py-3 px-6 sm:px-8 rounded-full text-base sm:text-lg transition-all transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 w-full sm:w-auto touch-manipulation ${
-            shareStatus === 'copied' ? 'bg-green-600 text-white cursor-not-allowed focus:ring-green-500/50' :
-            shareStatus === 'error' ? 'bg-red-600 text-white focus:ring-red-500/50' :
-            'bg-gray-600 hover:bg-gray-500 active:bg-gray-700 text-white focus:ring-gray-500/50 disabled:opacity-50'
-          }`}
-        >
-          {getShareButtonText()}
-        </button>
+
+        {/* Buttons */}
+        <div className="p-6 border-t border-gray-700 bg-gray-800/30">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              onClick={onRetake}
+              className="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-cyan-500/50"
+            >
+              Retake the Test
+            </button>
+            <button
+              onClick={handleShare}
+              disabled={shareStatus !== 'idle'}
+              className={`font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 focus:outline-none focus:ring-4 ${
+                shareStatus === 'copied' ? 'bg-green-600 text-white cursor-not-allowed focus:ring-green-500/50' :
+                shareStatus === 'error' ? 'bg-red-600 text-white focus:ring-red-500/50' :
+                'bg-gray-600 hover:bg-gray-500 text-white focus:ring-gray-500/50 disabled:opacity-50'
+              }`}
+            >
+              {getShareButtonText()}
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   );

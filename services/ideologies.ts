@@ -79,7 +79,7 @@ export const IDEOLOGIES: IdeologyData[] = [
         country: {
             name: "Canada",
             reasoning: "Canada's political system balances a market economy with a strong social safety net (like universal healthcare), and its culture often seeks compromise, reflecting a centrist approach.",
-            svgFlag: `<svg viewBox="-41 0 582 512" xmlns="http://www.w3.org/2000/svg"><path fill="#d52b1e" d="m0 0h500v512h-500z"/><path fill="#fff" d="m125 0h250v512h-250z"/><path fill="#d52b1e" d="m250 101-31 23-38-16-11 41-43-3-9 41-43-15-21 37 32 25-32 25-21 37 43-15 9 41-43-3 11 41 38-16 31 23v-252z"/></svg>`
+            svgFlag: `<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#d52b1e"/><rect x="100" y="0" width="100" height="150" fill="#fff"/><g fill="#d52b1e"><path d="M150 30 L140 40 L150 50 L160 40 Z M150 50 L130 70 L150 90 L170 70 Z M150 90 L140 100 L150 110 L160 100 Z M150 110 L130 130 L150 150 L170 130 Z"/></g></svg>`
         },
         usPartyAlignment: {
             party: "Independent",
@@ -96,7 +96,7 @@ export const DEFAULT_IDEOLOGY: Ideology = {
     country: {
         name: "Canada",
         reasoning: "Canada's political system balances a market economy with a strong social safety net (like universal healthcare), and its culture often seeks compromise, reflecting a centrist approach.",
-        svgFlag: `<svg viewBox="-41 0 582 512" xmlns="http://www.w3.org/2000/svg"><path fill="#d52b1e" d="m0 0h500v512h-500z"/><path fill="#fff" d="m125 0h250v512h-250z"/><path fill="#d52b1e" d="m250 101-31 23-38-16-11 41-43-3-9 41-43-15-21 37 32 25-32 25-21 37 43-15 9 41-43-3 11 41 38-16 31 23v-252z"/></svg>`
+        svgFlag: `<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#d52b1e"/><rect x="100" y="0" width="100" height="150" fill="#fff"/><g fill="#d52b1e"><path d="M150 30 L140 40 L150 50 L160 40 Z M150 50 L130 70 L150 90 L170 70 Z M150 90 L140 100 L150 110 L160 100 Z M150 110 L130 130 L150 150 L170 130 Z"/></g></svg>`
     },
     usPartyAlignment: {
         party: "Independent",
