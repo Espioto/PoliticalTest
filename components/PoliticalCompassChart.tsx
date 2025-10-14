@@ -72,7 +72,7 @@ export const PoliticalCompassChart: React.FC<PoliticalCompassChartProps> = ({ ec
   };
 
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full relative">
       {/* Interactive Quadrant Labels */}
       <div className="absolute inset-0 pointer-events-none z-10">
         {quadrants.map((quadrant, index) => (
@@ -102,8 +102,8 @@ export const PoliticalCompassChart: React.FC<PoliticalCompassChartProps> = ({ ec
 
       <ResponsiveContainer width="100%" height="100%">
         <ScatterChart
-          margin={{ top: 50, right: 50, bottom: 50, left: 50 }}
-          style={{ background: 'rgba(17, 24, 39, 0.5)', borderRadius: '1rem', border: '1px solid #4B5563' }}
+          margin={{ top: 40, right: 40, bottom: 40, left: 40 }}
+          style={{ background: 'rgba(17, 24, 39, 0.5)', borderRadius: '0.75rem', border: '1px solid #4B5563' }}
           onMouseMove={(e) => {
             if (e && e.activePayload && e.activePayload[0]) {
               const data = e.activePayload[0].payload;
@@ -182,7 +182,7 @@ export const PoliticalCompassChart: React.FC<PoliticalCompassChartProps> = ({ ec
       </ResponsiveContainer>
 
       {/* Current Position Info */}
-      <div className="mt-4 p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+      <div className="mt-3 p-3 bg-gray-800/50 rounded-lg border border-gray-700">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-lg font-bold text-white">Your Position</h3>
           <button

@@ -90,12 +90,12 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ results, onRetake 
           <p className="text-center text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base">Here's where you stand on the political compass.</p>
         </AnimatedBlock>
 
-        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start">
-          <AnimatedBlock delay={100} className="w-full h-64 sm:h-80 lg:h-full min-h-[300px] sm:min-h-[350px] order-1 lg:order-1">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 items-start">
+          <AnimatedBlock delay={100} className="w-full h-64 sm:h-80 lg:h-96 min-h-[280px] sm:min-h-[320px] order-1 lg:order-1 relative">
             <PoliticalCompassChart economic={economicScore} social={socialScore} history={scoreHistory} />
           </AnimatedBlock>
           
-          <div className="text-left space-y-4 sm:space-y-6 order-2 lg:order-2">
+          <div className="text-left space-y-3 sm:space-y-4 lg:space-y-6 order-2 lg:order-2">
             <AnimatedBlock delay={200}>
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-400 mb-2">{ideology.name}</h2>
               <p className="text-gray-300 leading-relaxed text-sm sm:text-base">{ideology.description}</p>
@@ -114,7 +114,12 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ results, onRetake 
             <AnimatedBlock delay={300} className="pt-4 sm:pt-6 border-t border-gray-700">
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Country Spotlight</h3>
                 <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="w-12 h-8 sm:w-16 sm:h-12 rounded-md overflow-hidden border-2 border-gray-600 flex-shrink-0" dangerouslySetInnerHTML={{ __html: ideology.country.svgFlag }} />
+                  <div className="w-12 h-8 sm:w-16 sm:h-12 rounded-md overflow-hidden border-2 border-gray-600 flex-shrink-0 bg-gray-700 flex items-center justify-center">
+                    <div 
+                      className="w-full h-full scale-75"
+                      dangerouslySetInnerHTML={{ __html: ideology.country.svgFlag }} 
+                    />
+                  </div>
                   <p className="text-lg sm:text-2xl font-semibold text-cyan-400">{ideology.country.name}</p>
                 </div>
                 <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mt-2">{ideology.country.reasoning}</p>
