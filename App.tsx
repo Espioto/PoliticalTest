@@ -188,15 +188,23 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 font-sans">
       {/* Topbar */}
-      <div className="bg-gray-800 border-b border-gray-700 py-4 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-2xl font-bold text-white text-center">The Political Ideology Test</h1>
-          <p className="text-sm text-gray-400 text-center mt-1">By: Mason Smith</p>
+      <div className="bg-gradient-to-r from-blue-900 via-purple-900 to-indigo-900 border-b border-gray-600 shadow-lg">
+        <div className="max-w-6xl mx-auto px-6 py-6">
+          <div className="text-center">
+            <h1 className="text-4xl font-bold text-white mb-2 tracking-wide">
+              The Political Ideology Test
+            </h1>
+            <div className="flex items-center justify-center space-x-2">
+              <div className="w-8 h-px bg-gradient-to-r from-transparent via-white to-transparent"></div>
+              <p className="text-lg text-blue-200 font-medium">By Mason Smith</p>
+              <div className="w-8 h-px bg-gradient-to-r from-transparent via-white to-transparent"></div>
+            </div>
+          </div>
         </div>
       </div>
       
       {/* Main Content */}
-      <div className="flex items-center justify-center p-4 min-h-[calc(100vh-80px)]">
+      <div className="flex items-center justify-center p-4 min-h-[calc(100vh-120px)]">
         <div className="w-full max-w-4xl mx-auto">
           {renderContent()}
         </div>

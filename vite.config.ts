@@ -20,9 +20,6 @@ export default defineConfig(async ({ mode }) => {
       server: {
         fs: {
           strict: false
-        },
-        headers: {
-          'Content-Type': 'application/javascript'
         }
       },
       build: {
